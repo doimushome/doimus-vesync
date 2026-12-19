@@ -1,0 +1,36 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "signIn": {
+        "type": "web_login",
+        "title": "Sign in with VeSync",
+        "description": "Sign in to your VeSync account. Your password is used only to sign in and then forgotten — it is never saved on this hub. VeSync devices have no local API, so the hub signs in to the VeSync cloud.",
+        "buttonLabel": "Sign in with VeSync",
+        "doneLabel": "Signed in",
+        "action": "vesync.login",
+        "statusAction": "vesync.status",
+        "submitLabel": "Sign in",
+        "fields": [
+          { "name": "username", "label": "E-mail", "type": "text", "placeholder": "you@example.com", "autocomplete": "username" },
+          { "name": "password", "label": "Password", "type": "password", "autocomplete": "current-password" }
+        ]
+      },
+      "countryCode": {
+        "type": "string",
+        "title": "Country code",
+        "placeholder": "IT",
+        "advanced": true,
+        "description": "Two-letter country code for accounts outside the US. Leave empty for automatic region detection."
+      },
+      "pollInterval": {
+        "type": "integer",
+        "title": "Poll interval (seconds)",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 300,
+        "advanced": true
+      }
+    }
+  }
+}

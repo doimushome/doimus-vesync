@@ -1,0 +1,30 @@
+{
+  "name": "doimus-vesync",
+  "version": "0.1.0",
+  "description": "VeSync devices (Levoit, Etekcity, Cosori) through the VeSync cloud",
+  "license": "MIT",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig",
+    "actions": [
+      {
+        "name": "vesync.login",
+        "label": "Sign in with VeSync",
+        "scope": "plugin"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "tsvesync": "^1.7.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-vesync.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-vesync/issues",
+  "homepage": "https://github.com/doimushome/doimus-vesync#readme"
+}

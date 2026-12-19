@@ -1,0 +1,24 @@
+doimus-vesync
+Copyright (c) 2026 Matteo Crippa
+
+This product includes software originally developed by third parties.
+
+------------------------------------------------------------------------------
+
+tsvesync
+https://github.com/mickgiles/tsvesync
+Licence: MIT
+Source:  npm dependency
+
+Modified for Doimus:
+No code from either project is copied into this repository: the Doimus device mapping and lifecycle were written independently against their public APIs.
+
+------------------------------------------------------------------------------
+
+pyvesync
+https://github.com/webdjoe/pyvesync
+Licence: MIT
+Source:  protocol reference
+
+Modified for Doimus:
+No code from either project is copied into this repository: the Doimus device mapping and lifecycle were written independently against their public APIs.
