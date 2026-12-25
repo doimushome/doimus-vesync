@@ -52,10 +52,9 @@ async function createManager(config) {
 
 async function ensureAuthenticated(manager) {
   if (manager.token && typeof manager.isTokenExpired === "function" && !manager.isTokenExpired()) {
-    return false;
+    return;
   }
   await manager.login();
-  return true;
 }
 
 function deviceKind(device) {

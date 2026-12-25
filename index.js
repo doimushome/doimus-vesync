@@ -24,6 +24,11 @@ async function connect(config) {
   return manager;
 }
 
+async function connectedDeviceCount(config) {
+  const manager = await connect(config);
+  return (manager.devices || []).length;
+}
+
 async function discover(state) {
   state.manager = await connect(state.config);
   const devices = state.manager.devices || [];
@@ -31,8 +36,7 @@ async function discover(state) {
   for (const device of devices) {
     const id = mapping.stableId(device);
     state.byId.set(id, device);
-    const registered = mapping.registration(device, id);
-    if (registered) state.api.registerDevice(registered);
+    state.api.registerDevice(mapping.registration(device, id));
     if (mapping.deviceKind(device) === "fan") {
       state.api.registerDevice(mapping.sensorRegistration(device, id));
     }
@@ -125,8 +129,7 @@ function wireActions(api) {
       }
       const base = (active && active.config) || api.getConfig() || {};
       try {
-        const manager = await connect({ ...base, username, password });
-        const count = (manager.devices || []).length;
+        const count = await connectedDeviceCount({ ...base, username, password });
         scheduleRestart();
         return { ok: true, message: `Signed in — ${count} device${count === 1 ? "" : "s"} found.` };
       } catch (err) {
@@ -139,8 +142,7 @@ function wireActions(api) {
       return { ok: false, message: "Enter your VeSync email and password first." };
     }
     try {
-      const manager = await connect(config);
-      const count = (manager.devices || []).length;
+      const count = await connectedDeviceCount(config);
       return { ok: true, message: `Connected — ${count} device${count === 1 ? "" : "s"} found.` };
     } catch (err) {
       return { ok: false, message: `VeSync sign-in failed: ${err.message}` };
@@ -151,12 +153,11 @@ function wireActions(api) {
 function start(config, api) {
   log = (level, msg) => api.log(level, `[VeSync] ${msg}`);
   disposeAction = wireActions(api);
+  const baseMs = Math.max(10, Number(config.pollInterval) || 60) * 1000;
   active = {
     api, config, manager: null, byId: new Map(), deviceCount: 0, timer: null,
-    baseMs: Math.max(10, Number(config.pollInterval) || 60) * 1000,
-    backoff: 0, inflight: false, stopped: true,
+    baseMs, backoff: baseMs, inflight: false, stopped: true,
   };
-  active.backoff = active.baseMs;
   if (!config.username || !config.password) {
     log("error", "Missing VeSync credentials — set them in the plugin config");
     return;
